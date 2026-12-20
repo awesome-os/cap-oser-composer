@@ -399,15 +399,15 @@ async function openLesson(id) {
       }
       let targetPath = resolved.join('/');
       if (!targetPath.endsWith('.md')) {
-        targetPath = targetPath.replace(/\/$/, '') + '/README.md';
+        targetPath = targetPath.replace(/\\/$/, '') + '/README.md';
       }
       const match = flatLessons.find((l) => l.file === targetPath) ||
-                    flatLessons.find((l) => l.file.endsWith('/' + rawHref.replace(/^\.\//, '')));
+                    flatLessons.find((l) => l.file.endsWith('/' + rawHref.replace(/^\\.\\//, '')));
       if (match) {
         openLesson(match.id);
       } else if (rawHref.endsWith('.md')) {
         // Fallback to GitHub blob for non-curriculum markdown (e.g. CONTRIBUTING.md)
-        window.open('${repoUrl}/blob/main/' + rawHref.replace(/^\.\.\//g, ''), '_blank', 'noopener');
+        window.open('${repoUrl}/blob/main/' + rawHref.replace(/^\\.\\.\\//g, ''), '_blank', 'noopener');
       }
     };
   });
