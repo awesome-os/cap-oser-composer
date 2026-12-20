@@ -1,11 +1,17 @@
 {
-  "name": "oser",
-  "private": true,
+  "name": "@awesome-os/cap-oser-composer",
+  "version": "0.0.0-te0ee0c6e.c3ba6973.e8c7d89e.0",
   "type": "module",
-  "scripts": {
-    "build": "node site/build.mjs",
-    "test": "npm run build && node --test site/test.mjs",
-    "preview": "npm run build && python3 -m http.server 4326 --bind 127.0.0.1 --directory dist"
+  "description": "Zero-dependency Open Systems Engineering Roadmap (OSER) compiler & Liquid Glass interactive renderer",
+  "exports": {
+    ".": "./src/index.mts",
+    "./capability": "./src/capability.mts"
   },
-  "dependencies": { "marked": "18.4.2" }
+  "scripts": {
+    "build": "node scripts/build-pages.mts",
+    "build:pages": "node scripts/build-pages.mts",
+    "build:prebuilt": "node scripts/build-prebuilt.mts --pack",
+    "test": "node --test tests/oser.test.mts"
+  },
+  "license": "MIT"
 }

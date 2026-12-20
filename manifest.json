@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.cap-oser-composer",
+  "name": "Awesome-OS OSER Curriculum Composer Capability",
+  "version": "0.0.0-te0ee0c6e.c3ba6973.e8c7d89e.0",
+  "license": "MIT",
+  "author": "awesome-os",
+  "description": "Zero-dependency Open Systems Engineering Roadmap (29 modules, 210 lessons) compiler, catalog, and Liquid Glass interactive static HTML5 renderer.",
+  "kinds": [
+    "service",
+    "docs",
+    "ui"
+  ],
+  "isolation": "section",
+  "provides": [
+    "oser.tracks",
+    "oser.catalog",
+    "oser.search",
+    "oser.getLesson",
+    "oser.renderPortal"
+  ],
+  "requires": [],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts"
+  },
+  "prebuilt": "prebuilt/manifest",
+  "triplet": {
+    "abi": "e0ee0c6e",
+    "signature": "c3ba6973",
+    "impl": "e8c7d89e"
+  }
+}

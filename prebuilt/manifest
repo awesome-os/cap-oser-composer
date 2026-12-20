@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/cap-oser-composer (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-te0ee0c6e.c3ba6973.e8c7d89e.0
+abi=e0ee0c6e
+signature=c3ba6973
+impl=e8c7d89e
+version=0.0.0-te0ee0c6e.c3ba6973.e8c7d89e.0
+release=https://github.com/awesome-os/cap-oser-composer/releases/download/v0.0.0-te0ee0c6e.c3ba6973.e8c7d89e.0
+source_commit=f0eb9ba8c65fb09a7d92fc6e27765685a4faabae
+win32_x86_64=fae082d85693eb9c9f23cc850a0b88514127f0567c52bd6693c87f4292e82e2f
+linux_x86_64=fae082d85693eb9c9f23cc850a0b88514127f0567c52bd6693c87f4292e82e2f
+linux_aarch64=fae082d85693eb9c9f23cc850a0b88514127f0567c52bd6693c87f4292e82e2f
+darwin_arm64=fae082d85693eb9c9f23cc850a0b88514127f0567c52bd6693c87f4292e82e2f
