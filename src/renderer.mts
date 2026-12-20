@@ -378,6 +378,39 @@ async function openLesson(id) {
     };
   });
 
+  mainEl.querySelectorAll('a[data-md-link]').forEach((a) => {
+    a.onclick = (e) => {
+      const rawHref = (a.getAttribute('data-md-link') || '').split('#')[0].trim();
+      if (!rawHref || rawHref.startsWith('#')) return;
+      e.preventDefault();
+      // Resolve relative to current lesson's file path (e.g. curriculum/01-unix-tools/01a.md)
+      const baseParts = meta.file.split('/').slice(0, -1);
+      const relParts = rawHref.split('/');
+      const resolved = [];
+      if (rawHref.startsWith('curriculum/')) {
+        resolved.push(...relParts);
+      } else {
+        resolved.push(...baseParts);
+        for (const p of relParts) {
+          if (!p || p === '.') continue;
+          if (p === '..') resolved.pop();
+          else resolved.push(p);
+        }
+      }
+      let targetPath = resolved.join('/');
+      if (!targetPath.endsWith('.md')) {
+        targetPath = targetPath.replace(/\/$/, '') + '/README.md';
+      }
+      const match = flatLessons.find((l) => l.file === targetPath) ||
+                    flatLessons.find((l) => l.file.endsWith('/' + rawHref.replace(/^\.\//, '')));
+      if (match) {
+        openLesson(match.id);
+      } else if (rawHref.endsWith('.md')) {
+        // Fallback to GitHub blob for non-curriculum markdown (e.g. CONTRIBUTING.md)
+        window.open('${repoUrl}/blob/main/' + rawHref.replace(/^\.\.\//g, ''), '_blank', 'noopener');
+      }
+    };
+  });
   tocEl.innerHTML = '<h4>On this page</h4>' + (detail.toc && detail.toc.length
     ? detail.toc.map((h) => '<a href="#' + h.id + '" class="' + (h.level === 3 ? 'lvl3' : '') + '">' + h.text + '</a>').join('')
     : '<span style="color:var(--muted)">No subsections</span>');

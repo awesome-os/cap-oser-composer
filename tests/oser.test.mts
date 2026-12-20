@@ -70,6 +70,7 @@ test('renderOserPortalHtml emits valid interactive HTML5 with valid inline scrip
   assert.doesNotThrow(() => new Function(m[1]!));
 
   assert.equal(capabilityManifest.id, 'io.github.awesome-os.cap-oser-composer');
+  assert.match(html, /data-md-link/);
   const cap = createOserComposerCapability();
   assert.equal(cap['oser.tracks']().length, 6);
 });
