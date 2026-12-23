@@ -64,7 +64,7 @@ export function renderOserPortalHtml(
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.65; }
   body {
-    display: grid; grid-template-columns: 300px 1fr 220px; overflow: hidden;
+    display: grid; grid-template-columns: 300px 1fr 220px; grid-template-rows: auto 1fr; overflow: hidden;
     background:
       radial-gradient(840px 520px at 0% 0%, rgba(56, 189, 248, 0.1), transparent 58%),
       radial-gradient(760px 520px at 100% 100%, rgba(167, 139, 250, 0.1), transparent 58%),
@@ -72,6 +72,8 @@ export function renderOserPortalHtml(
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
+
+  awesome-os-nav { grid-column: 1 / -1; }
 
   /* Sidebar */
   aside.nav {
@@ -179,13 +181,14 @@ export function renderOserPortalHtml(
     aside.toc { display: none; }
   }
   @media (max-width: 760px) {
-    body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; overflow: auto; }
+    body { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; overflow: auto; }
     aside.nav { max-height: 44vh; border-right: 0; border-bottom: 1px solid var(--border); }
     main { padding: 20px; }
   }
 </style>
 </head>
 <body>
+<awesome-os-nav active="learn" src="https://awesome-os.github.io/nav.json"></awesome-os-nav>
 <aside class="nav">
   <div class="brand-row">
     <div class="brand" id="home-link" style="cursor:pointer">OSER Composer</div>
@@ -441,6 +444,7 @@ const initialHash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
 if (initialHash && flatLessons.some((l) => l.id === initialHash)) openLesson(initialHash);
 else renderHome();
 </script>
+<script src="https://awesome-os.github.io/nav.js" defer></script>
 </body>
 </html>
 `;
